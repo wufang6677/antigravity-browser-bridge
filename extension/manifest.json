@@ -1,5 +1,6 @@
 {
   "manifest_version": 3,
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqEcD9RIQaK9t8hAhepnETq2GjOvLMV/aMQKrlW0k0mOSaBb3dYlUcheZf8eOYajd/skYwldAT2qoNMBrv/yTDUYUz0K9Tcu3v/UROHZzRVwjKgurQhJ+TgMKPtYuSvzVHdtutEA7vs5Btao1xe6eX1Ix8fY+PS95yFHHrSy9nc7ctR80+uPfK7tAvoq5JuGE4wl7oWm/sV/+6u/2XOaeD9TXVFiXcaAwDbQHseY1Qo18qpvcgCdIyH/i5oXOekHoMOn/3gc1MhFChFN4k/lPeNzeC5bh7RI+Vl9j7e2OyHI8QzXRa1aXbJwAaU0eZ7104G4ey1Lm/65/Ppj2KMXjjwIDAQAB",
   "name": "Antigravity Browser Bridge",
   "version": "0.1.0",
   "description": "Browser automation bridge for Antigravity agents.",

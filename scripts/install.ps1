@@ -1,6 +1,6 @@
 ﻿param(
-    [Parameter(Mandatory = $true)]
-    [string]$ExtensionId
+    [Parameter(Mandatory = $false)]
+    [string]$ExtensionId = "nbliocimhbgaablnppajhcfllncfalpa"
 )
 
 $ErrorActionPreference = "Stop"

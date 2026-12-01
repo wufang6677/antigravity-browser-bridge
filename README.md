@@ -6,6 +6,16 @@
 
 ---
 
+## 🤖 For AI Agents (Auto-Setup Guide)
+
+If a user gives you this repository URL and asks you to install/configure it:
+1. **Clone & Check**: Run `git clone https://github.com/wufang6677/antigravity-browser-bridge.git` into a local directory and verify `python3 --version` (or `python --version` on Windows) is Python 3.8+.
+2. **Run Installer**: Because `extension/manifest.json` pins a fixed public `"key"`, the unpacked Extension ID is always **`nbliocimhbgaablnppajhcfllncfalpa`**. Run `./scripts/install.sh` (macOS/Linux) or `powershell -ExecutionPolicy Bypass -File scripts/install.ps1` (Windows) directly — no need to ask the user for the Extension ID.
+3. **Configure MCP**: Read the `mcpServers` JSON printed by the installer and write it into the user's active AI client MCP config (e.g. `~/.gemini/antigravity/mcp_config.json`, Claude Desktop, Cursor, or Codex), and optionally copy `skills/antigravity-browser-bridge/SKILL.md`.
+4. **Prompt User for One Manual Click**: Chrome blocks silent installation of unpacked extensions. Ask the user to open `chrome://extensions/`, enable **Developer mode**, click **Load unpacked**, and select `<repo>/extension`. Once loaded, verify connectivity immediately with `browser_status`.
+
+---
+
 ## ✨ Key Features
 
 - **Zero Third-Party Dependencies**: `server/` is written in pure Python 3 standard library (`http.server`, `socket`, `struct`). No `npm install`, no Playwright browser binary downloads.
@@ -48,20 +58,22 @@ server/mcp_server.py  ──(auto-spawns if offline)──► server/bridge_serv
 1. Open `chrome://extensions/` in Chrome.
 2. Enable **Developer mode** (top right).
 3. Click **Load unpacked** and select the `extension/` folder in this repository.
-4. Copy the generated **Extension ID** (e.g. `njbbekbmominceemgdjjlgehfidmfcmi`).
+4. Thanks to the pinned `"key"` in `extension/manifest.json`, the Extension ID is fixed to **`nbliocimhbgaablnppajhcfllncfalpa`** automatically.
 
 ### 2. Run the Installer
 
 **macOS / Linux:**
 ```bash
 chmod +x scripts/install.sh
-./scripts/install.sh <YOUR_EXTENSION_ID>
+./scripts/install.sh
 ```
 
 **Windows (PowerShell):**
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/install.ps1 <YOUR_EXTENSION_ID>
+powershell -ExecutionPolicy Bypass -File scripts/install.ps1
 ```
+
+> If you customized `manifest.json` and got a different Extension ID, pass it as the first argument (e.g. `./scripts/install.sh <YOUR_EXTENSION_ID>`).
 
 This registers the Chrome Native Messaging Host, generates a secure local Bearer token, and prints the ready-to-use `mcpServers` JSON snippet.
 

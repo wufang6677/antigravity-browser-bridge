@@ -6,6 +6,16 @@
 
 ---
 
+## 🤖 让 AI 帮你自动安装（For AI Agents）
+
+如果你把本仓库地址发给 AI 助手让它帮你配置，AI 可按以下流程全自动完成（仅需你点一次鼠标加载扩展）：
+1. **克隆并检查环境**：执行 `git clone https://github.com/wufang6677/antigravity-browser-bridge.git`，检查本地 `python3`（Windows 为 `python`）版本 ≥ 3.8。
+2. **直接运行安装脚本**：`extension/manifest.json` 已内置固定公钥 `"key"`，加载后的扩展 ID 恒定为 **`nbliocimhbgaablnppajhcfllncfalpa`**，AI 可直接运行 `./scripts/install.sh`（macOS/Linux）或 `powershell -ExecutionPolicy Bypass -File scripts/install.ps1`（Windows），无需向你索要扩展 ID。
+3. **自动写入 MCP 配置**：将脚本输出的 `mcpServers` JSON 写入对应客户端配置（如 `~/.gemini/antigravity/mcp_config.json`、Claude Desktop、Cursor 等），按需复制 `skills/antigravity-browser-bridge/SKILL.md`。
+4. **提示你手动加载扩展**：受 Chrome 安全策略限制，外部脚本无法静默安装未上架扩展。AI 会提示你打开 `chrome://extensions/` → 开启 **开发者模式** → **加载已解压的扩展程序** → 选择仓库内的 `extension/` 目录，加载后即可调用 `browser_status` 验证连通性。
+
+---
+
 ## ✨ 核心特性
 
 - **纯标准库零依赖**：`server/` 完全基于 Python 3 标准库编写，无需 `npm install`，无需下载 Playwright 浏览器内核。
@@ -31,20 +41,22 @@
 1. 打开 Chrome 访问 `chrome://extensions/`。
 2. 开启右上角 **开发者模式**。
 3. 点击 **加载已解压的扩展程序**，选择本仓库下的 `extension/` 目录。
-4. 复制扩展卡片上的 **ID**（例如 `njbbekbmominceemgdjjlgehfidmfcmi`）。
+4. 由于 `extension/manifest.json` 已内置固定 `"key"`，扩展 ID 会自动固定为 **`nbliocimhbgaablnppajhcfllncfalpa`**，无需手动复制。
 
 ### 2. 运行一键安装脚本
 
 **macOS / Linux：**
 ```bash
 chmod +x scripts/install.sh
-./scripts/install.sh <你的扩展ID>
+./scripts/install.sh
 ```
 
 **Windows（PowerShell）：**
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/install.ps1 <你的扩展ID>
+powershell -ExecutionPolicy Bypass -File scripts/install.ps1
 ```
+
+> 如需使用自定义扩展 ID，仍可作为第一个参数传入（如 `./scripts/install.sh <你的扩展ID>`）。
 
 脚本会自动注册 Chrome Native Messaging Host、生成随机本地安全 Token，并在终端输出可直接复制使用的 `mcpServers` 配置。
 
@@ -59,7 +71,9 @@ powershell -ExecutionPolicy Bypass -File scripts/install.ps1 <你的扩展ID>
 antigravity-browser-bridge/
 ├── extension/                  # Chrome MV3 扩展源码
 ├── server/                     # 纯 Python 标准库 Bridge + MCP 服务端
-├── scripts/install.sh          # macOS / Linux 一键安装脚本
+├── scripts/
+│   ├── install.sh              # macOS / Linux 一键安装脚本
+│   └── install.ps1             # Windows PowerShell 一键安装脚本
 ├── skills/                     # Agent 使用技能说明（SKILL.md）
 ├── README.md                   # 英文文档
 ├── README_zh.md                # 中文文档

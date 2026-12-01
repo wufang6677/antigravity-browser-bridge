@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [ $# -lt 1 ]; then
-  echo "Usage: $0 <CHROME_EXTENSION_ID>"
-  echo "Example: $0 njbbekbmominceemgdjjlgehfidmfcmi"
-  exit 1
+DEFAULT_EXT_ID="nbliocimhbgaablnppajhcfllncfalpa"
+
+if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
+  echo "Usage: $0 [CHROME_EXTENSION_ID]"
+  echo "Defaults to fixed Extension ID: $DEFAULT_EXT_ID"
+  exit 0
 fi
 
-EXT_ID="$1"
+EXT_ID="${1:-$DEFAULT_EXT_ID}"
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SERVER_DIR="$REPO_DIR/server"
 
