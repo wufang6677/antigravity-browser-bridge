@@ -4,6 +4,8 @@
 
 [English](README.md)
 
+![Antigravity Browser Bridge 演示](docs/demo.gif)
+
 ---
 
 ## 🤖 让 AI 帮你自动安装（For AI Agents）

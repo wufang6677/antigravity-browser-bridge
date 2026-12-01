@@ -4,6 +4,8 @@
 
 [中文文档](README_zh.md)
 
+![Antigravity Browser Bridge Demo](docs/demo.gif)
+
 ---
 
 ## 🤖 For AI Agents (Auto-Setup Guide)
