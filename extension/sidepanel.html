@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Antigravity Browser Bridge</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Antigravity Browser Bridge</h1>
+        <p>JSON-RPC 控制台 · Chrome MV3</p>
+      </div>
+      <span id="status" class="status">Connecting...</span>
+    </header>
+
+    <section class="card">
+      <label for="method">Method</label>
+      <select id="method">
+        <option value="system.ping">system.ping</option>
+        <option value="nativeHost.connect">nativeHost.connect</option>
+        <option value="tabs.list">tabs.list</option>
+        <option value="tabs.create">tabs.create</option>
+        <option value="tabs.goto">tabs.goto</option>
+        <option value="tabs.close">tabs.close</option>
+        <option value="tabs.markDeliverable">tabs.markDeliverable</option>
+        <option value="tabs.markHandoff">tabs.markHandoff</option>
+        <option value="page.read">page.read</option>
+        <option value="page.screenshot">page.screenshot</option>
+        <option value="page.axState">page.axState</option>
+        <option value="page.click">page.click</option>
+        <option value="page.fill">page.fill</option>
+        <option value="page.press">page.press</option>
+        <option value="page.evaluate">page.evaluate</option>
+        <option value="page.overlay.show">page.overlay.show</option>
+        <option value="page.overlay.hide">page.overlay.hide</option>
+        <option value="cdp.attach">cdp.attach</option>
+        <option value="cdp.detach">cdp.detach</option>
+        <option value="cdp.command">cdp.command</option>
+        <option value="audit.list">audit.list</option>
+      </select>
+
+      <label for="params">Params (JSON)</label>
+      <textarea id="params" rows="9">{}</textarea>
+
+      <div class="actions">
+        <button id="send" type="button">Send</button>
+        <button id="tabs" type="button" class="secondary">List tabs</button>
+        <button id="clear" type="button" class="secondary">Clear</button>
+      </div>
+
+      <label class="confirm">
+        <input id="confirmed" type="checkbox" />
+        我已确认执行高风险操作
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Response</h2>
+      <pre id="output">Ready.</pre>
+    </section>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

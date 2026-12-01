@@ -1,0 +1,23 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Runtime secrets & logs
+token
+.bridge_token
+*.log
+*.bak
+
+# Build artifacts
+*.zip
+*.crx
+*.pem
